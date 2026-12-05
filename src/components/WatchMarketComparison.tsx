@@ -165,6 +165,9 @@ export default function WatchMarketComparison({
             brand: brand.trim(),
             reference: reference.trim(),
             keyword: null,
+            asking_price_yen: askingPriceYen,
+            listing_condition: condition,
+            is_demo: isDemo,
           }),
           signal: controller.signal,
         }
@@ -324,7 +327,11 @@ export default function WatchMarketComparison({
                   <span className="wmc-label">
                     GEMINI MARKET INSIGHTS
                   </span>
-                  <h4>AIによる市場分析</h4>
+                  <h4>
+                    {aiReport?.model === "rule-based-fallback"
+                      ? "市場価格の自動解説"
+                      : "AIによる市場分析"}
+                  </h4>
                 </div>
 
                 <button
@@ -355,7 +362,11 @@ export default function WatchMarketComparison({
                   <p className="wmc-ai-explanation">
                     {aiReport.explanation}
                   </p>
-                  <small>分析モデル：{aiReport.model}</small>
+                  <small>
+                    {aiReport.model === "rule-based-fallback"
+                      ? "Geminiを利用できないため、集計値から生成した説明です（AI未使用）。"
+                      : `分析モデル：${aiReport.model}`}
+                  </small>
                 </div>
               )}
 
