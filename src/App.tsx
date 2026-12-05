@@ -1,30 +1,34 @@
-
 import { useEffect, useState } from "react";
+import { getHello } from "./lib/api";
 
 function App() {
   const [message, setMessage] = useState("読み込み中...");
   const [error, setError] = useState("");
 
   useEffect(() => {
+    let cancelled = false;
+
     async function fetchMessage() {
       try {
-        const response = await fetch(
-          "http://127.0.0.1:8000/hello"
-        );
+        const data = await getHello();
 
-        if (!response.ok) {
-          throw new Error(`HTTPエラー: ${response.status}`);
+        if (!cancelled) {
+          setMessage(data.message);
         }
-
-        const data = await response.json();
-        setMessage(data.message);
       } catch (err) {
-        setError("APIとの通信に失敗しました");
         console.error(err);
+
+        if (!cancelled) {
+          setError("APIとの通信に失敗しました");
+        }
       }
     }
 
-    fetchMessage();
+    void fetchMessage();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
