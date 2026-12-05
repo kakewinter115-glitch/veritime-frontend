@@ -1,3 +1,4 @@
+import MarketSearchPanel from "./components/MarketSearchPanel";
 
 import {
   useEffect,
@@ -256,6 +257,7 @@ function App() {
       </section>
 
       <main className="collection" id="collection">
+        <MarketSearchPanel />
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
           <h2>時計を探す</h2>
