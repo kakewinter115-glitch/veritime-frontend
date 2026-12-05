@@ -14,6 +14,10 @@ type PriceContext = {
   difference_percent: number | null;
   sufficient_samples: boolean;
   is_demo: boolean;
+  comparison_scope: string;
+  price_type: string;
+  source_names: string[];
+  latest_observed_on: string | null;
   message: string;
 };
 
@@ -93,11 +97,17 @@ export default function PriceContextPanel({ watchId }: Props) {
 
       {!loading && data && (
         <>
-          {data.is_demo && (
-            <p className="price-panel-demo">
-              DEMO DATA｜架空の比較価格
-            </p>
-          )}
+          <p
+            className={
+              data.is_demo
+                ? "price-panel-demo"
+                : "price-panel-real"
+            }
+          >
+            {data.is_demo
+              ? "DEMO DATA｜架空の比較価格"
+              : "REGISTERED DATA｜実際の販売提示価格"}
+          </p>
 
           {data.sufficient_samples ? (
             <>
@@ -155,6 +165,39 @@ export default function PriceContextPanel({ watchId }: Props) {
               現時点では価格比較を表示できません。
             </p>
           )}
+
+          <div className="price-panel-sources">
+            <h4>比較データの詳細</h4>
+
+            <p>
+              <strong>比較条件：</strong>
+              {data.comparison_scope}
+            </p>
+
+            <p>
+              <strong>価格の種類：</strong>
+              {data.price_type === "asking"
+                ? "販売提示価格（成約価格ではありません）"
+                : "成約価格"}
+            </p>
+
+            <p>
+              <strong>データ出典：</strong>
+              {data.source_names.length > 0
+                ? data.source_names.join("、")
+                : "未登録"}
+            </p>
+
+            <p>
+              <strong>最新データ日付：</strong>
+              {data.latest_observed_on ?? "未登録"}
+            </p>
+
+            <p>
+              <strong>比較件数：</strong>
+              {data.sample_count}件
+            </p>
+          </div>
 
           <p className="price-panel-note">
             {data.message}
