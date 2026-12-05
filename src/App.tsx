@@ -7,6 +7,7 @@ import {
 } from "react";
 import "./App.css";
 import PriceContextPanel from "./components/PriceContextPanel";
+import AIExplanationPanel from "./components/AIExplanationPanel";
 
 type Watch = {
   id: number;
@@ -542,6 +543,7 @@ function App() {
               </div>
 
               <PriceContextPanel watchId={selected.id} />
+              <AIExplanationPanel key={selected.id} watchId={selected.id} />
               <p className="demo-note">
                 開発用の商品です。
                 実際の購入はできません。
