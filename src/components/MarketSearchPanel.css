@@ -273,3 +273,14 @@
   color: #b43d32;
   font-size: 12px;
 }
+
+/* 追加キーワードを含む3項目検索フォーム */
+@media (min-width: 701px) {
+  .market-search-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .market-search-form button[type="submit"] {
+    grid-column: 1 / -1;
+  }
+}

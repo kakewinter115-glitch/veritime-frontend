@@ -13,6 +13,7 @@ type MarketListing = {
 type MarketResult = {
   brand: string;
   reference: string;
+  keyword: string | null;
   collected_at: string;
   sample_count: number;
   sufficient_samples: boolean;
@@ -42,6 +43,7 @@ const yen = (value: number | null) =>
 export default function MarketSearchPanel() {
   const [brand, setBrand] = useState("ROLEX");
   const [reference, setReference] = useState("126334");
+  const [keyword, setKeyword] = useState("");
   const [result, setResult] = useState<MarketResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -89,6 +91,10 @@ export default function MarketSearchPanel() {
       brand: brand.trim(),
       reference: reference.trim(),
     });
+
+    if (keyword.trim()) {
+      params.set("keyword", keyword.trim());
+    }
 
     try {
       const response = await fetch(
@@ -147,6 +153,7 @@ export default function MarketSearchPanel() {
           body: JSON.stringify({
             brand: result.brand,
             reference: result.reference,
+            keyword: result.keyword,
           }),
           signal: controller.signal,
         }
@@ -230,6 +237,16 @@ export default function MarketSearchPanel() {
           />
         </label>
 
+        <label>
+          追加キーワード（任意）
+          <input
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            placeholder="例：ブルー、スレート"
+            maxLength={40}
+          />
+        </label>
+
         <button type="submit" disabled={loading}>
           {loading ? "市場価格を検索中..." : "市場価格を検索 →"}
         </button>
@@ -248,6 +265,9 @@ export default function MarketSearchPanel() {
               {result.brand} / Ref.{result.reference}
             </h3>
             <p>検索一致件数：{result.sample_count}件</p>
+            {result.keyword && (
+              <p>追加キーワード：{result.keyword}</p>
+            )}
           </div>
 
           {result.sufficient_samples ? (
