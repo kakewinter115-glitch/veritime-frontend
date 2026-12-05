@@ -1,0 +1,227 @@
+.wmc-panel {
+  margin: 28px 0;
+  padding: 28px;
+  background: #f7f5f0;
+  border: 1px solid #d7ccba;
+  color: #19302e;
+}
+
+.wmc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wmc-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a0804b;
+}
+
+.wmc-header h3 {
+  margin: 10px 0 5px;
+  font-size: 23px;
+}
+
+.wmc-header p,
+.wmc-count,
+.wmc-date {
+  font-size: 12px;
+  color: #706d66;
+}
+
+.wmc-header button {
+  background: #19302e;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.wmc-header button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wmc-asking {
+  display: grid;
+  gap: 5px;
+  padding: 22px 0;
+  margin: 18px 0;
+  border-top: 1px solid #e1d9ce;
+  border-bottom: 1px solid #e1d9ce;
+}
+
+.wmc-asking span,
+.wmc-asking small {
+  font-size: 12px;
+  color: #777;
+}
+
+.wmc-asking strong {
+  font-size: 30px;
+}
+
+.wmc-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.wmc-stats > div {
+  background: white;
+  padding: 17px;
+  border: 1px solid #e8e1d6;
+  display: grid;
+  gap: 8px;
+}
+
+.wmc-stats span {
+  font-size: 11px;
+  color: #777;
+}
+
+.wmc-stats strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.wmc-difference {
+  display: grid;
+  gap: 7px;
+  padding: 20px;
+  background: #19302e;
+  color: white;
+}
+
+.wmc-difference strong {
+  font-size: 22px;
+}
+
+.wmc-difference span {
+  font-size: 12px;
+}
+
+.wmc-sources {
+  margin-top: 24px;
+}
+
+.wmc-sources h4 {
+  margin-bottom: 12px;
+}
+
+.wmc-source {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e1d9ce;
+  font-size: 12px;
+}
+
+.wmc-source p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.wmc-source-price {
+  min-width: 110px;
+  display: grid;
+  gap: 8px;
+  text-align: right;
+  align-content: start;
+}
+
+.wmc-source-price a {
+  color: #8d6a32;
+}
+
+.wmc-note {
+  color: #777;
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+.wmc-error {
+  color: #ad332f;
+}
+
+@media (max-width: 480px) {
+  .wmc-panel {
+    padding: 18px;
+  }
+
+  .wmc-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .wmc-source {
+    flex-direction: column;
+  }
+
+  .wmc-source-price {
+    text-align: left;
+  }
+}
+
+/* Gemini market insights */
+.wmc-ai-panel {
+  margin: 24px 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #ded6c8;
+}
+
+.wmc-ai-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wmc-ai-heading h4 {
+  margin: 9px 0;
+  font-size: 18px;
+  color: #19302e;
+}
+
+.wmc-ai-heading button {
+  padding: 11px 17px;
+  border: none;
+  background: #19302e;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.wmc-ai-heading button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wmc-ai-result {
+  margin-top: 18px;
+  padding: 18px;
+  background: #f7f5f0;
+  border-left: 3px solid #a0804b;
+}
+
+.wmc-ai-explanation {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  font-size: 13px;
+  color: #19302e;
+}
+
+.wmc-ai-result small {
+  display: block;
+  margin-top: 14px;
+  font-size: 10px;
+  color: #777;
+}

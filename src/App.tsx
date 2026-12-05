@@ -10,8 +10,7 @@ import {
   type FormEvent,
 } from "react";
 import "./App.css";
-import PriceContextPanel from "./components/PriceContextPanel";
-import AIExplanationPanel from "./components/AIExplanationPanel";
+import WatchMarketComparison from "./components/WatchMarketComparison";
 
 type Watch = {
   id: number;
@@ -559,8 +558,15 @@ function App() {
                 </strong>
               </div>
 
-              <PriceContextPanel watchId={selected.id} />
-              <AIExplanationPanel key={selected.id} watchId={selected.id} />
+              <WatchMarketComparison
+                  watchId={selected.id}
+                  brand={selected.brand}
+                  reference={selected.reference}
+                  askingPriceYen={selected.price_yen}
+                  condition={selected.condition}
+                  isDemo={selected.is_demo}
+                />
+
               <p className="demo-note">
                 開発用の商品です。
                 実際の購入はできません。
