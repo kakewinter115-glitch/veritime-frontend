@@ -1,0 +1,72 @@
+.vt-my-listings {
+  margin: 32px 0;
+  padding: 28px;
+  background: #f7f5f0;
+  border: 1px solid #d9d1c2;
+  color: #19302e;
+}
+
+.vt-my-listings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.vt-my-listings-heading span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a08350;
+  font-weight: 700;
+}
+
+.vt-my-listings h2 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.vt-my-listings-heading button {
+  padding: 10px 18px;
+  background: #19302e;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.vt-my-listings-heading button:disabled {
+  opacity: 0.5;
+}
+
+.vt-my-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.vt-my-listings-grid article {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e6e0d5;
+}
+
+.vt-my-listings-grid small {
+  color: #9c7d45;
+  letter-spacing: 1.5px;
+}
+
+.vt-my-listings-grid h3 {
+  margin: 10px 0;
+  font-size: 17px;
+}
+
+.vt-my-listings-grid p {
+  color: #777;
+  font-size: 12px;
+}
+
+.vt-my-listings-grid strong {
+  display: block;
+  margin: 15px 0;
+  font-size: 22px;
+}

@@ -1,0 +1,52 @@
+.vt-auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 28px 0;
+  padding: 24px 28px;
+  border: 1px solid #d7cbb6;
+  background: #f5f3ee;
+  color: #1b3030;
+}
+
+.vt-auth-label {
+  color: #a7844e;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.vt-auth-panel h3 {
+  margin: 10px 0 6px;
+  font-size: 18px;
+  color: #1b3030;
+}
+
+.vt-auth-panel p {
+  margin: 5px 0;
+  color: #666;
+  font-size: 12px;
+}
+
+.vt-auth-button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 0;
+  background: #1b3030;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vt-auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vt-auth-panel .vt-auth-error {
+  width: 100%;
+  color: #b43d32;
+}

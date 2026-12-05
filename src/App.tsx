@@ -1,3 +1,6 @@
+import MyListingsPanel from "./components/MyListingsPanel";
+import { auth } from "./lib/firebase";
+import GoogleLoginPanel from "./components/GoogleLoginPanel";
 import MarketSearchPanel from "./components/MarketSearchPanel";
 
 import {
@@ -177,13 +180,23 @@ function App() {
       return;
     }
 
+    const user = auth.currentUser;
+
+    if (!user) {
+      setSubmitError("出品にはGoogleログインが必要です");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
+      const idToken = await user.getIdToken();
+
       const response = await fetch(`${API_URL}/watches`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${idToken}`,
         },
         body: JSON.stringify({
           brand: form.brand.trim(),
@@ -257,6 +270,8 @@ function App() {
       </section>
 
       <main className="collection" id="collection">
+        <GoogleLoginPanel />
+        <MyListingsPanel apiUrl={API_URL ?? ""} />
         <MarketSearchPanel />
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
