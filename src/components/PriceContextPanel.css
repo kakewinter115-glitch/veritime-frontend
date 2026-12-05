@@ -1,0 +1,92 @@
+
+.price-panel {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #e4dfd5;
+}
+
+.modal-content .price-panel h3 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  color: #1b3030;
+}
+
+.price-panel-demo {
+  display: inline-block;
+  padding: 7px 10px;
+  background: #f5e8d5;
+  color: #876a3f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.price-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.price-panel-grid > div {
+  min-width: 0;
+  padding: 15px 12px;
+  background: #f5f3ee;
+}
+
+.price-panel-grid span {
+  display: block;
+  color: #777;
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.price-panel-grid strong {
+  display: block;
+  color: #263634;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.price-panel-difference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 15px;
+  background: #1b3030;
+  color: white;
+}
+
+.price-panel-difference span {
+  font-size: 12px;
+}
+
+.price-panel-difference strong {
+  font-size: 18px;
+  color: #d5b57f;
+}
+
+.price-panel-count {
+  font-size: 11px;
+  color: #777;
+}
+
+.price-panel-note,
+.price-panel-empty,
+.price-panel-error {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777;
+}
+
+.price-panel-error {
+  color: #b43d32;
+}
+
+@media (max-width: 450px) {
+  .price-panel-grid {
+    grid-template-columns: 1fr;
+  }
+}

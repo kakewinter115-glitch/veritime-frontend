@@ -1,6 +1,12 @@
 
-import { useEffect, useMemo, useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type FormEvent,
+} from "react";
 import "./App.css";
+import PriceContextPanel from "./components/PriceContextPanel";
 
 type Watch = {
   id: number;
@@ -10,23 +16,57 @@ type Watch = {
   price_yen: number;
   condition: string;
   verification_status: string;
+  is_demo?: boolean;
 };
 
-const API_URL = import.meta.env.VITE_API_BASE_URL;
+type WatchForm = {
+  brand: string;
+  model: string;
+  reference: string;
+  price_yen: string;
+  condition: string;
+};
+
+const API_URL = (
+  import.meta.env.VITE_API_BASE_URL as string | undefined
+)?.replace(/\/+$/, "");
+
+const initialForm: WatchForm = {
+  brand: "",
+  model: "",
+  reference: "",
+  price_yen: "",
+  condition: "中古・良好",
+};
+
+const formatPrice = (price: number) =>
+  `¥${price.toLocaleString("ja-JP")}`;
 
 function App() {
   const [watches, setWatches] = useState<Watch[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("default");
   const [selected, setSelected] = useState<Watch | null>(null);
 
+  const [form, setForm] = useState<WatchForm>(initialForm);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [createdWatch, setCreatedWatch] = useState<Watch | null>(
+    null
+  );
+
+  // 商品一覧をMySQL対応APIから取得
   useEffect(() => {
     const controller = new AbortController();
 
     async function loadWatches() {
+      setLoading(true);
+      setError("");
+
       try {
         if (!API_URL) {
           throw new Error("API URLが設定されていません");
@@ -60,8 +100,9 @@ function App() {
     void loadWatches();
 
     return () => controller.abort();
-  }, []);
+  }, [reloadKey]);
 
+  // 検索と価格順の並べ替え
   const filteredWatches = useMemo(() => {
     const keyword = search.toLowerCase().trim();
 
@@ -82,9 +123,16 @@ function App() {
     return result;
   }, [watches, search, sort]);
 
+  // 商品詳細をAPIから取得
   async function openDetail(id: number) {
     try {
-      const response = await fetch(`${API_URL}/watches/${id}`);
+      if (!API_URL) {
+        throw new Error("API URLが設定されていません");
+      }
+
+      const response = await fetch(
+        `${API_URL}/watches/${id}`
+      );
 
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -98,37 +146,111 @@ function App() {
     }
   }
 
-  const formatPrice = (price: number) =>
-    `¥${price.toLocaleString("ja-JP")}`;
+  // フォームの入力値を更新
+  function updateForm(field: keyof WatchForm, value: string) {
+    setForm((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+  }
+
+  // 時計をMySQLに保存
+  async function submitWatch(
+    event: FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
+
+    setSubmitError("");
+    setCreatedWatch(null);
+
+    const price = Number(form.price_yen);
+
+    if (!Number.isSafeInteger(price) || price <= 0) {
+      setSubmitError("正しい出品価格を入力してください");
+      return;
+    }
+
+    if (!API_URL) {
+      setSubmitError("API URLが設定されていません");
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(`${API_URL}/watches`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          brand: form.brand.trim(),
+          model: form.model.trim(),
+          reference: form.reference.trim(),
+          price_yen: price,
+          condition: form.condition,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const created: Watch = await response.json();
+
+      setCreatedWatch(created);
+      setForm({ ...initialForm });
+
+      // 新しい商品一覧を取得する
+      setReloadKey((previous) => previous + 1);
+
+    } catch (err) {
+      console.error(err);
+      setSubmitError(
+        "出品に失敗しました。APIとの接続を確認してください。"
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   return (
     <div className="app">
       <header className="header">
         <div className="logo">VERITIME</div>
+
         <nav>
           <a href="#collection">時計を探す</a>
+          <a href="#sell">時計を出品する</a>
           <a href="#about">VERITIMEについて</a>
         </nav>
+
         <span className="demo-badge">DEMO</span>
       </header>
 
       <section className="hero">
         <div className="hero-inner">
-          <p className="hero-label">THE WATCH MARKETPLACE</p>
+          <p className="hero-label">
+            THE WATCH MARKETPLACE
+          </p>
+
           <h1>
             時計の価値に、
             <br />
             <span>確かな透明性を。</span>
           </h1>
+
           <p>
             高級時計の価値をより透明に。
             <br />
             安心と納得の取引を目指すマーケットプレイス。
           </p>
+
           <a href="#collection" className="hero-button">
             時計を探す →
           </a>
         </div>
+
         <div className="hero-symbol">V</div>
       </section>
 
@@ -136,7 +258,7 @@ function App() {
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
           <h2>時計を探す</h2>
-          <span>商品一覧・デモデータ</span>
+          <span>商品一覧・開発用データ</span>
         </div>
 
         <div className="controls">
@@ -146,6 +268,7 @@ function App() {
             placeholder="ブランド・モデル・型番で検索"
             onChange={(e) => setSearch(e.target.value)}
           />
+
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
@@ -169,6 +292,7 @@ function App() {
             <div className="watch-grid">
               {filteredWatches.map((watch) => (
                 <button
+                  type="button"
                   className="watch-card"
                   key={watch.id}
                   onClick={() => void openDetail(watch.id)}
@@ -183,12 +307,14 @@ function App() {
                       <span className="watch-brand">
                         {watch.brand}
                       </span>
+
                       <span className="watch-status">
                         {watch.verification_status}
                       </span>
                     </div>
 
                     <h3>{watch.model}</h3>
+
                     <p className="reference">
                       Ref. {watch.reference}
                     </p>
@@ -200,6 +326,7 @@ function App() {
                           {formatPrice(watch.price_yen)}
                         </strong>
                       </div>
+
                       <span>↗</span>
                     </div>
                   </div>
@@ -214,6 +341,143 @@ function App() {
         )}
       </main>
 
+      {/* 時計の出品フォーム */}
+      <section className="sell-section" id="sell">
+        <div className="sell-container">
+          <div className="section-title">
+            <p>SELL YOUR WATCH</p>
+            <h2>時計を出品する</h2>
+            <span>
+              時計の情報と希望価格を入力してください。
+            </span>
+          </div>
+
+          <form
+            className="sell-form"
+            onSubmit={(e) => void submitWatch(e)}
+          >
+            <div className="form-field">
+              <label htmlFor="brand">ブランド</label>
+              <input
+                id="brand"
+                type="text"
+                placeholder="例：ROLEX"
+                maxLength={64}
+                required
+                value={form.brand}
+                onChange={(e) =>
+                  updateForm("brand", e.target.value)
+                }
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="model">モデル名</label>
+              <input
+                id="model"
+                type="text"
+                placeholder="例：Datejust 41"
+                maxLength={128}
+                required
+                value={form.model}
+                onChange={(e) =>
+                  updateForm("model", e.target.value)
+                }
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="reference">型番</label>
+              <input
+                id="reference"
+                type="text"
+                placeholder="例：126334"
+                maxLength={100}
+                required
+                value={form.reference}
+                onChange={(e) =>
+                  updateForm("reference", e.target.value)
+                }
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="condition">商品の状態</label>
+              <select
+                id="condition"
+                value={form.condition}
+                onChange={(e) =>
+                  updateForm("condition", e.target.value)
+                }
+              >
+                <option value="新品・未使用">
+                  新品・未使用
+                </option>
+                <option value="中古・美品">
+                  中古・美品
+                </option>
+                <option value="中古・良好">
+                  中古・良好
+                </option>
+                <option value="中古・使用感あり">
+                  中古・使用感あり
+                </option>
+              </select>
+            </div>
+
+            <div className="form-field form-field-full">
+              <label htmlFor="price">希望出品価格（円）</label>
+              <input
+                id="price"
+                type="number"
+                min="1"
+                step="1"
+                required
+                placeholder="例：1500000"
+                value={form.price_yen}
+                onChange={(e) =>
+                  updateForm("price_yen", e.target.value)
+                }
+              />
+              <small>
+                出品価格は売り手が自由に決定できます。
+              </small>
+            </div>
+
+            <div className="form-field-full">
+              <button
+                type="submit"
+                className="submit-button"
+                disabled={submitting}
+              >
+                {submitting
+                  ? "登録中..."
+                  : "この内容で時計を出品する →"}
+              </button>
+            </div>
+          </form>
+
+          {submitError && (
+            <p className="submit-error" role="alert">
+              {submitError}
+            </p>
+          )}
+
+          {createdWatch && (
+            <p className="submit-success" role="status">
+              出品登録に成功しました！
+              商品ID：{createdWatch.id}
+              （審査状況：{createdWatch.verification_status}）
+            </p>
+          )}
+
+          <p className="sell-notice">
+            ※ 現在はローカル開発用の出品フォームです。
+            認証・本人確認・実際の商品審査は未実装です。
+          </p>
+        </div>
+      </section>
+
       <section className="about" id="about">
         <p>WHY VERITIME</p>
         <h2>価値を、見えるものに。</h2>
@@ -223,7 +487,8 @@ function App() {
           売り手にも買い手にも納得できる取引を。
         </p>
         <small>
-          ※ 現在はデモ版です。商品・価格・審査状況は仮の情報です。
+          ※ 現在はデモ版です。表示商品・価格・審査状況は
+          開発用の情報です。
         </small>
       </section>
 
@@ -245,6 +510,7 @@ function App() {
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              type="button"
               className="close-button"
               onClick={() => setSelected(null)}
               aria-label="閉じる"
@@ -255,7 +521,9 @@ function App() {
             <div className="modal-image">⌚</div>
 
             <div className="modal-content">
-              <p className="modal-brand">{selected.brand}</p>
+              <p className="modal-brand">
+                {selected.brand}
+              </p>
               <h2>{selected.model}</h2>
               <p>Ref. {selected.reference}</p>
 
@@ -268,11 +536,15 @@ function App() {
 
               <div className="detail-row">
                 <span>審査状況（デモ）</span>
-                <strong>{selected.verification_status}</strong>
+                <strong>
+                  {selected.verification_status}
+                </strong>
               </div>
 
+              <PriceContextPanel watchId={selected.id} />
               <p className="demo-note">
-                この商品はデモ用です。実際の購入はできません。
+                開発用の商品です。
+                実際の購入はできません。
               </p>
             </div>
           </div>

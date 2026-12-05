@@ -550,3 +550,123 @@
     align-items: flex-start;
   }
 }
+
+/* VERITIME SELL FORM */
+
+.sell-section {
+  background: #efece5;
+  padding: 85px 6%;
+}
+
+.sell-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.sell-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 35px;
+  padding: 40px;
+  background: #fff;
+  border: 1px solid #e4dfd5;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #243333;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 15px;
+  background: #fdfcfb;
+  color: #222;
+  border: 1px solid #dcd7ce;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  outline: 2px solid #c9a66c;
+  outline-offset: 1px;
+}
+
+.form-field small {
+  font-size: 11px;
+  color: #888;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.submit-button {
+  display: block;
+  width: 100%;
+  padding: 18px 24px;
+  background: #1b3030;
+  border: none;
+  border-radius: 0;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #355050;
+}
+
+.submit-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.submit-error,
+.submit-success {
+  padding: 16px 20px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.submit-error {
+  background: #fbe9e7;
+  color: #a52f25;
+}
+
+.submit-success {
+  background: #e2eee7;
+  color: #246344;
+}
+
+.sell-notice {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .sell-section {
+    padding: 60px 5%;
+  }
+
+  .sell-form {
+    grid-template-columns: 1fr;
+    padding: 25px;
+  }
+}
