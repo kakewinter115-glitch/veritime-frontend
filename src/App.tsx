@@ -4,6 +4,7 @@ import PurchaseRequestButton from "./components/PurchaseRequestButton";
 import { auth } from "./lib/firebase";
 import GoogleLoginPanel from "./components/GoogleLoginPanel";
 import MarketSearchPanel from "./components/MarketSearchPanel";
+import WatchSimilarityPanel from "./components/WatchSimilarityPanel";
 
 import {
   useEffect,
@@ -276,6 +277,7 @@ function App() {
         <MyListingsPanel apiUrl={API_URL ?? ""} />
         <OrderManagementPanel apiUrl={API_URL ?? ""} />
         <MarketSearchPanel />
+        <WatchSimilarityPanel />
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
           <h2>時計を探す</h2>
