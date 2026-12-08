@@ -1,4 +1,6 @@
 import MyListingsPanel from "./components/MyListingsPanel";
+import OrderManagementPanel from "./components/OrderManagementPanel";
+import PurchaseRequestButton from "./components/PurchaseRequestButton";
 import { auth } from "./lib/firebase";
 import GoogleLoginPanel from "./components/GoogleLoginPanel";
 import MarketSearchPanel from "./components/MarketSearchPanel";
@@ -271,6 +273,7 @@ function App() {
       <main className="collection" id="collection">
         <GoogleLoginPanel />
         <MyListingsPanel apiUrl={API_URL ?? ""} />
+        <OrderManagementPanel apiUrl={API_URL ?? ""} />
         <MarketSearchPanel />
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
@@ -567,10 +570,12 @@ function App() {
                   isDemo={selected.is_demo}
                 />
 
-              <p className="demo-note">
-                開発用の商品です。
-                実際の購入はできません。
-              </p>
+              <PurchaseRequestButton
+                key={selected.id}
+                watchId={selected.id}
+                isDemo={Boolean(selected.is_demo)}
+                apiUrl={API_URL ?? ""}
+              />
             </div>
           </div>
         </div>
