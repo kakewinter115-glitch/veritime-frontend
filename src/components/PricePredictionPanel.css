@@ -1,0 +1,164 @@
+.xgb-panel {
+  margin-top: 24px;
+  padding: 22px;
+  background: #faf9f6;
+  border: 1px solid #e4dfd5;
+  border-top: 3px solid #b99b65;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.xgb-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.xgb-panel .xgb-eyebrow {
+  margin: 0 0 6px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #876a3f;
+  font-weight: 700;
+}
+
+.modal-content .xgb-panel h3 {
+  margin: 0;
+  color: #1b3030;
+  font-size: 20px;
+}
+
+.xgb-badge {
+  padding: 6px 9px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  background: #f5e8d5;
+  color: #876a3f;
+  font-weight: 700;
+}
+
+.xgb-panel .xgb-subtitle {
+  font-size: 12px;
+  color: #666;
+  margin: 12px 0;
+}
+
+.xgb-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 18px;
+  margin: 18px 0;
+  background: #1b3030;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.xgb-result span {
+  font-size: 12px;
+}
+
+.xgb-result strong {
+  font-size: clamp(24px, 5vw, 34px);
+  color: #e5c795;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.xgb-result small {
+  color: #d5ded9;
+  font-size: 11px;
+}
+
+.xgb-comparison {
+  display: grid;
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.xgb-bar-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #344a43;
+  margin-bottom: 8px;
+}
+
+.xgb-bar-track {
+  height: 9px;
+  border-radius: 8px;
+  background: #e5e3dd;
+  overflow: hidden;
+}
+
+.xgb-bar-fill {
+  height: 100%;
+  border-radius: 8px;
+}
+
+.xgb-bar-fill.asking {
+  background: #8f9995;
+}
+
+.xgb-bar-fill.prediction {
+  background: #b99b65;
+}
+
+.xgb-difference {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  background: #ecefe9;
+  color: #1b3030;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.xgb-feature-title {
+  margin: 22px 0 10px;
+  font-size: 12px;
+  color: #344a43;
+}
+
+.xgb-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.xgb-features span {
+  padding: 5px 9px;
+  border: 1px solid #d9d6cc;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #344a43;
+}
+
+.xgb-panel .xgb-note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #666;
+  line-height: 1.9;
+}
+
+.xgb-panel .xgb-error {
+  color: #b43d32;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+  .xgb-panel {
+    padding: 14px;
+  }
+
+  .xgb-result {
+    padding: 18px 12px;
+  }
+}
