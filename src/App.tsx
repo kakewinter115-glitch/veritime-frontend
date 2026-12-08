@@ -15,6 +15,7 @@ import {
 import "./App.css";
 import WatchMarketComparison from "./components/WatchMarketComparison";
 import MarketPriceHistory from "./components/MarketPriceHistory";
+import PricePredictionPanel from "./components/PricePredictionPanel";
 
 type Watch = {
   id: number;
@@ -689,6 +690,15 @@ function App() {
                 reference={selected.reference}
                 isDemo={Boolean(selected.is_demo)}
               />
+
+              {selected.is_demo === true && (
+                <PricePredictionPanel
+                  key={selected.id}
+                  watchId={selected.id}
+                  askingPriceYen={selected.price_yen}
+                  apiUrl={API_URL ?? ""}
+                />
+              )}
 
               <PurchaseRequestButton
                 key={selected.id}
