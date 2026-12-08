@@ -1,7 +1,10 @@
 import MyListingsPanel from "./components/MyListingsPanel";
+import OrderManagementPanel from "./components/OrderManagementPanel";
+import PurchaseRequestButton from "./components/PurchaseRequestButton";
 import { auth } from "./lib/firebase";
 import GoogleLoginPanel from "./components/GoogleLoginPanel";
 import MarketSearchPanel from "./components/MarketSearchPanel";
+import WatchSimilarityPanel from "./components/WatchSimilarityPanel";
 
 import {
   useEffect,
@@ -11,6 +14,7 @@ import {
 } from "react";
 import "./App.css";
 import WatchMarketComparison from "./components/WatchMarketComparison";
+import MarketPriceHistory from "./components/MarketPriceHistory";
 
 type Watch = {
   id: number;
@@ -271,7 +275,9 @@ function App() {
       <main className="collection" id="collection">
         <GoogleLoginPanel />
         <MyListingsPanel apiUrl={API_URL ?? ""} />
+        <OrderManagementPanel apiUrl={API_URL ?? ""} />
         <MarketSearchPanel />
+        <WatchSimilarityPanel />
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
           <h2>時計を探す</h2>
@@ -567,10 +573,18 @@ function App() {
                   isDemo={selected.is_demo}
                 />
 
-              <p className="demo-note">
-                開発用の商品です。
-                実際の購入はできません。
-              </p>
+              <MarketPriceHistory
+                brand={selected.brand}
+                reference={selected.reference}
+                isDemo={Boolean(selected.is_demo)}
+              />
+
+              <PurchaseRequestButton
+                key={selected.id}
+                watchId={selected.id}
+                isDemo={Boolean(selected.is_demo)}
+                apiUrl={API_URL ?? ""}
+              />
             </div>
           </div>
         </div>

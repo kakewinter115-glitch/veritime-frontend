@@ -1,0 +1,169 @@
+.vt-orders {
+  margin: 35px 0;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e7e3da;
+}
+
+.vt-orders-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.vt-orders-heading span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #a18459;
+}
+
+.vt-orders-heading h2 {
+  margin: 8px 0 0;
+  font-size: 25px;
+}
+
+.vt-orders-heading button {
+  padding: 9px 18px;
+  border: 1px solid #d8d2c7;
+  background: white;
+  cursor: pointer;
+}
+
+.vt-orders-section {
+  margin-top: 30px;
+}
+
+.vt-orders-section h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.vt-orders-section > p {
+  font-size: 13px;
+  color: #777;
+}
+
+.vt-orders-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(250px, 1fr)
+  );
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.vt-order-card {
+  padding: 20px;
+  border: 1px solid #e7e3da;
+  background: #fff;
+}
+
+.vt-order-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: #777;
+}
+
+.vt-order-status {
+  padding: 5px 9px;
+  font-size: 11px;
+  border-radius: 2px;
+}
+
+.vt-order-status.pending {
+  color: #936d2e;
+  background: #f7f0df;
+}
+
+.vt-order-status.accepted {
+  color: #356b4a;
+  background: #e8f2eb;
+}
+
+.vt-order-status.rejected {
+  color: #8b4949;
+  background: #f5eaea;
+}
+
+.vt-order-product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.vt-order-product small {
+  color: #a18459;
+  letter-spacing: 1px;
+}
+
+.vt-order-product h3 {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+.vt-order-product p {
+  font-size: 11px;
+  color: #777;
+}
+
+.vt-order-product > strong {
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.vt-order-date {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #888;
+}
+
+.vt-order-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.vt-order-actions button {
+  flex: 1;
+  padding: 11px;
+  cursor: pointer;
+  border: 1px solid #d8d2c7;
+  background: white;
+  font-size: 12px;
+}
+
+.vt-order-actions .vt-order-accept {
+  color: white;
+  background: #263c35;
+  border-color: #263c35;
+}
+
+.vt-order-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vt-order-error {
+  color: #b42318;
+}
+
+.vt-order-message {
+  color: #356b4a;
+}
+
+@media (max-width: 550px) {
+  .vt-orders {
+    padding: 18px;
+  }
+
+  .vt-order-product {
+    align-items: flex-start;
+  }
+}

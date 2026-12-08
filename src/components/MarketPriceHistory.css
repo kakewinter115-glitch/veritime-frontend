@@ -1,0 +1,217 @@
+.mph-panel {
+  margin: 28px 0;
+  padding: 28px;
+  background: #f7f5f0;
+  border: 1px solid #d7ccba;
+  color: #19302e;
+}
+
+.mph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mph-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a0804b;
+}
+
+.mph-header h3 {
+  margin: 10px 0 5px;
+  font-size: 23px;
+}
+
+.mph-header p {
+  margin: 0;
+  color: #777;
+  font-size: 12px;
+}
+
+.mph-badge {
+  padding: 7px 11px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.mph-demo {
+  background: #eee4d2;
+  color: #8d6a32;
+}
+
+.mph-real {
+  background: #dcebe3;
+  color: #286344;
+}
+
+.mph-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 25px 0 20px;
+}
+
+.mph-tabs button {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #d7ccba;
+  background: white;
+  color: #19302e;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.mph-tabs button.active {
+  background: #19302e;
+  color: white;
+  border-color: #19302e;
+}
+
+.mph-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.mph-stat {
+  display: grid;
+  gap: 8px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #e8e1d6;
+  min-width: 0;
+}
+
+.mph-stat span {
+  color: #777;
+  font-size: 11px;
+}
+
+.mph-stat strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.mph-stat small {
+  color: #888;
+  font-size: 10px;
+}
+
+.mph-chart-card {
+  margin-top: 22px;
+  padding: 20px 12px;
+  background: white;
+  border: 1px solid #e8e1d6;
+  overflow: hidden;
+}
+
+.mph-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+}
+
+.mph-chart-heading h4 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.mph-chart-heading p,
+.mph-chart-heading span {
+  margin: 0;
+  color: #888;
+  font-size: 10px;
+}
+
+.mph-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 15px;
+  overflow: visible;
+}
+
+.mph-note {
+  margin-top: 18px;
+  color: #777;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.mph-note p {
+  margin: 5px 0;
+}
+
+.mph-empty {
+  padding: 30px 15px;
+  background: white;
+  border: 1px solid #e8e1d6;
+  text-align: center;
+}
+
+.mph-empty strong {
+  font-size: 14px;
+}
+
+.mph-empty p,
+.mph-loading {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mph-error {
+  padding: 12px;
+  color: #ad332f;
+  background: #fff0ee;
+  font-size: 12px;
+}
+
+@media (max-width: 550px) {
+  .mph-panel {
+    padding: 18px;
+  }
+
+  .mph-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mph-stat strong {
+    font-size: 18px;
+  }
+
+  .mph-chart-card {
+    padding: 15px 5px;
+  }
+}
+
+.mph-preview-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #706d66;
+  cursor: pointer;
+}
+
+/* Price card responsive layout */
+.mph-stats {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 210px), 1fr)
+  );
+}
+
+.mph-stat strong {
+  font-size: 19px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
