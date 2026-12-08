@@ -13,6 +13,7 @@ import {
 } from "react";
 import "./App.css";
 import WatchMarketComparison from "./components/WatchMarketComparison";
+import MarketPriceHistory from "./components/MarketPriceHistory";
 
 type Watch = {
   id: number;
@@ -569,6 +570,12 @@ function App() {
                   condition={selected.condition}
                   isDemo={selected.is_demo}
                 />
+
+              <MarketPriceHistory
+                brand={selected.brand}
+                reference={selected.reference}
+                isDemo={Boolean(selected.is_demo)}
+              />
 
               <PurchaseRequestButton
                 key={selected.id}
