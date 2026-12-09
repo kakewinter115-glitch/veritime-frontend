@@ -17,6 +17,11 @@ import WatchMarketComparison from "./components/WatchMarketComparison";
 import MarketPriceHistory from "./components/MarketPriceHistory";
 import PricePredictionPanel from "./components/PricePredictionPanel";
 
+import rolexSubmarinerImage from "./assets/watches/rolex-submariner.jpg";
+import omegaSpeedmasterImage from "./assets/watches/omega-speedmaster.jpg";
+import cartierSantosImage from "./assets/watches/cartier-santos.jpg";
+import heroWatchImage from "./assets/watches/hero-watch.jpg";
+
 type Watch = {
   id: number;
   brand: string;
@@ -71,6 +76,26 @@ const initialForm: WatchForm = {
 
 const formatPrice = (price: number) =>
   `¥${price.toLocaleString("ja-JP")}`;
+
+// LIPSから用意した実物写真を、時計の型番に合わせて表示する。
+function getWatchImage(watch: Watch): string | null {
+  const brand = watch.brand.trim().toUpperCase();
+  const reference = watch.reference.trim().toUpperCase();
+
+  if (brand === "ROLEX" && reference === "126610LN") {
+    return rolexSubmarinerImage;
+  }
+
+  if (brand === "OMEGA" && reference === "310.30.42.50.01.001") {
+    return omegaSpeedmasterImage;
+  }
+
+  if (brand === "CARTIER" && reference === "WSSA0018") {
+    return cartierSantosImage;
+  }
+
+  return null;
+}
 
 function App() {
   const [watches, setWatches] = useState<Watch[]>([]);
@@ -278,6 +303,13 @@ function App() {
       </header>
 
       <section className="hero">
+        <div className="hero-visual">
+          <img
+            src={heroWatchImage}
+            alt="VERITIMEが紹介する高級腕時計"
+          />
+        </div>
+
         <div className="hero-inner">
           <p className="hero-label">
             THE WATCH MARKETPLACE
@@ -299,8 +331,6 @@ function App() {
             時計を探す →
           </a>
         </div>
-
-        <div className="hero-symbol">V</div>
       </section>
 
       <main className="collection" id="collection">
@@ -362,8 +392,17 @@ function App() {
                   onClick={() => void openDetail(watch.id)}
                 >
                   <div className="watch-image">
-                    <div className="watch-placeholder">⌚</div>
-                    <span>IMAGE COMING SOON</span>
+                    {getWatchImage(watch) ? (
+                      <img
+                        src={getWatchImage(watch) ?? ""}
+                        alt={`${watch.brand} ${watch.model}`}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="watch-image-fallback">
+                        <span>IMAGE COMING SOON</span>
+                      </div>
+                    )}
                   </div>
 
                   <div className="watch-info">
@@ -653,7 +692,18 @@ function App() {
               ×
             </button>
 
-            <div className="modal-image">⌚</div>
+            <div className="modal-image">
+              {getWatchImage(selected) ? (
+                <img
+                  src={getWatchImage(selected) ?? ""}
+                  alt={`${selected.brand} ${selected.model}`}
+                />
+              ) : (
+                <div className="modal-image-fallback">
+                  IMAGE COMING SOON
+                </div>
+              )}
+            </div>
 
             <div className="modal-content">
               <p className="modal-brand">
