@@ -11,6 +11,7 @@ import {
   useMemo,
   useState,
   type FormEvent,
+  useRef,
 } from "react";
 import "./App.css";
 import WatchMarketComparison from "./components/WatchMarketComparison";
@@ -38,6 +39,7 @@ type Watch = {
   production_year?: number | null;
   verification_status: string;
   is_demo?: boolean;
+  image_url?: string | null;
 };
 
 type WatchForm = {
@@ -79,6 +81,16 @@ const formatPrice = (price: number) =>
 
 // LIPSから用意した実物写真を、時計の型番に合わせて表示する。
 function getWatchImage(watch: Watch): string | null {
+  if (watch.image_url) {
+    if (/^https?:\/\//i.test(watch.image_url)) {
+      return watch.image_url;
+    }
+
+    if (API_URL) {
+      return `${API_URL}${watch.image_url.startsWith("/") ? "" : "/"}${watch.image_url}`;
+    }
+  }
+
   const brand = watch.brand.trim().toUpperCase();
   const reference = watch.reference.trim().toUpperCase();
 
@@ -113,6 +125,22 @@ function App() {
   const [createdWatch, setCreatedWatch] = useState<Watch | null>(
     null
   );
+
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!selectedImage) {
+      setImagePreviewUrl(null);
+      return;
+    }
+
+    const previewUrl = URL.createObjectURL(selectedImage);
+    setImagePreviewUrl(previewUrl);
+
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [selectedImage]);
 
   // 商品一覧をMySQL対応APIから取得
   useEffect(() => {
@@ -237,51 +265,94 @@ function App() {
       return;
     }
 
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+    ];
+
+    if (selectedImage && !allowedTypes.includes(selectedImage.type)) {
+      setSubmitError("JPEG・PNG・WebP形式の画像を選択してください");
+      return;
+    }
+
+    if (selectedImage && selectedImage.size > 5 * 1024 * 1024) {
+      setSubmitError("画像は5MB以下にしてください");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       const idToken = await user.getIdToken();
 
-      const response = await fetch(`${API_URL}/watches`, {
+      const watchPayload = {
+        brand: form.brand.trim(),
+        model: form.model.trim(),
+        reference: form.reference.trim(),
+        price_yen: price,
+        condition: form.condition,
+        dial: form.dial || null,
+        case_material: form.case_material || null,
+        case_size_mm: form.case_size_mm
+          ? Number(form.case_size_mm) : null,
+        strap_material: form.strap_material || null,
+        movement: form.movement || null,
+        accessories: form.accessories || null,
+        production_year: form.production_year
+          ? Number(form.production_year) : null,
+      };
+
+      const headers: Record<string, string> = {
+        Authorization: `Bearer ${idToken}`,
+      };
+
+      let endpoint = `${API_URL}/watches`;
+      let body: BodyInit;
+
+      if (selectedImage) {
+        endpoint = `${API_URL}/watches/with-image`;
+
+        const formData = new FormData();
+        formData.append("data", JSON.stringify(watchPayload));
+        formData.append("image", selectedImage);
+        body = formData;
+      } else {
+        headers["Content-Type"] = "application/json";
+        body = JSON.stringify(watchPayload);
+      }
+
+      const response = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${idToken}`,
-        },
-        body: JSON.stringify({
-          brand: form.brand.trim(),
-          model: form.model.trim(),
-          reference: form.reference.trim(),
-          price_yen: price,
-          condition: form.condition,
-          dial: form.dial || null,
-          case_material: form.case_material || null,
-          case_size_mm: form.case_size_mm
-            ? Number(form.case_size_mm) : null,
-          strap_material: form.strap_material || null,
-          movement: form.movement || null,
-          accessories: form.accessories || null,
-          production_year: form.production_year
-            ? Number(form.production_year) : null,
-        }),
+        headers,
+        body,
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        const errorData = await response.json().catch(() => null);
+        throw new Error(
+          errorData?.detail || `HTTP ${response.status}`
+        );
       }
 
       const created: Watch = await response.json();
 
       setCreatedWatch(created);
       setForm({ ...initialForm });
+      setSelectedImage(null);
 
-      // 新しい商品一覧を取得する
+      if (imageInputRef.current) {
+        imageInputRef.current.value = "";
+      }
+
       setReloadKey((previous) => previous + 1);
 
     } catch (err) {
       console.error(err);
       setSubmitError(
-        "出品に失敗しました。APIとの接続を確認してください。"
+        err instanceof Error
+          ? err.message
+          : "出品に失敗しました。APIとの接続を確認してください。"
       );
     } finally {
       setSubmitting(false);
@@ -293,9 +364,11 @@ function App() {
       <header className="header">
         <div className="logo">VERITIME</div>
 
-        <nav>
+        <nav aria-label="メインナビゲーション">
           <a href="#collection">時計を探す</a>
+          <a href="#market-intelligence">AI市場分析</a>
           <a href="#sell">時計を出品する</a>
+          <a href="#account">マイページ</a>
           <a href="#about">VERITIMEについて</a>
         </nav>
 
@@ -312,7 +385,7 @@ function App() {
 
         <div className="hero-inner">
           <p className="hero-label">
-            THE WATCH MARKETPLACE
+            AI-POWERED WATCH MARKETPLACE
           </p>
 
           <h1>
@@ -322,9 +395,9 @@ function App() {
           </h1>
 
           <p>
-            高級時計の価値をより透明に。
+            AI価格予測と市場データを活用し、
             <br />
-            安心と納得の取引を目指すマーケットプレイス。
+            納得できる高級時計の取引をサポートします。
           </p>
 
           <a href="#collection" className="hero-button">
@@ -334,25 +407,10 @@ function App() {
       </section>
 
       <main className="collection" id="collection">
-        <GoogleLoginPanel />
-        <MyListingsPanel apiUrl={API_URL ?? ""} />
-        <OrderManagementPanel apiUrl={API_URL ?? ""} />
-        <MarketSearchPanel />
-        <WatchSimilarityPanel
-          apiUrl={API_URL ?? ""}
-          onSelectWatch={(watchId) => {
-            const target = watches.find(
-              (watch) => watch.id === watchId
-            );
-            if (target) {
-              setSelected(target);
-            }
-          }}
-        />
         <div className="section-title">
           <p>EXPLORE COLLECTION</p>
           <h2>時計を探す</h2>
-          <span>商品一覧・開発用データ</span>
+          <span>掲載中の時計</span>
         </div>
 
         <div className="controls">
@@ -444,6 +502,41 @@ function App() {
         )}
       </main>
 
+      {/* 市場分析・AIレコメンド */}
+      <section className="collection" id="market-intelligence">
+        <div className="section-title">
+          <p>MARKET INTELLIGENCE</p>
+          <h2>市場を分析する</h2>
+          <span>市場価格の比較とAIによる類似時計の分析</span>
+        </div>
+
+        <MarketSearchPanel />
+        <WatchSimilarityPanel
+          apiUrl={API_URL ?? ""}
+          onSelectWatch={(watchId) => {
+            const target = watches.find(
+              (watch) => watch.id === watchId
+            );
+            if (target) {
+              setSelected(target);
+            }
+          }}
+        />
+      </section>
+
+      {/* ログイン・出品・注文管理 */}
+      <section className="collection account-section" id="account">
+        <div className="section-title">
+          <p>VERITIME ACCOUNT</p>
+          <h2>マイページ</h2>
+          <span>ログイン・出品・購入申し込みを管理できます。</span>
+        </div>
+
+        <GoogleLoginPanel />
+        <MyListingsPanel apiUrl={API_URL ?? ""} />
+        <OrderManagementPanel apiUrl={API_URL ?? ""} />
+      </section>
+
       {/* 時計の出品フォーム */}
       <section className="sell-section" id="sell">
         <div className="sell-container">
@@ -459,7 +552,97 @@ function App() {
             className="sell-form"
             onSubmit={(e) => void submitWatch(e)}
           >
-            <div className="form-field">
+            
+            <div className="watch-image-upload form-field-full">
+              <div className="watch-image-heading">
+                <span>WATCH PHOTOGRAPH</span>
+                <strong>商品画像（任意）</strong>
+              </div>
+
+              {imagePreviewUrl ? (
+                <div className="watch-image-preview">
+                  <img
+                    src={imagePreviewUrl}
+                    alt="選択した時計のプレビュー"
+                  />
+                </div>
+              ) : (
+                <div className="watch-image-empty">
+                  <span className="watch-image-plus">＋</span>
+                  <strong>時計の写真を登録</strong>
+                  <span>
+                    文字盤や時計全体が分かる写真がおすすめです。
+                  </span>
+                </div>
+              )}
+
+              <div className="watch-image-controls">
+                <input
+                  ref={imageInputRef}
+                  id="watch-image"
+                  className="watch-image-input"
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  aria-describedby="watch-image-help"
+                  onChange={(event) => {
+                    const file = event.currentTarget.files?.[0];
+                    if (!file) return;
+
+                    const allowed = [
+                      "image/jpeg",
+                      "image/png",
+                      "image/webp",
+                    ];
+
+                    if (!allowed.includes(file.type)) {
+                      setSubmitError(
+                        "JPEG・PNG・WebP形式の画像を選択してください"
+                      );
+                      event.currentTarget.value = "";
+                      return;
+                    }
+
+                    if (file.size > 5 * 1024 * 1024) {
+                      setSubmitError("画像は5MB以下にしてください");
+                      event.currentTarget.value = "";
+                      return;
+                    }
+
+                    setSubmitError("");
+                    setSelectedImage(file);
+                  }}
+                />
+
+                <label
+                  htmlFor="watch-image"
+                  className="watch-image-select-button"
+                >
+                  写真を選択する
+                </label>
+
+                {selectedImage && (
+                  <button
+                    type="button"
+                    className="watch-image-remove-button"
+                    onClick={() => {
+                      setSelectedImage(null);
+                      if (imageInputRef.current) {
+                        imageInputRef.current.value = "";
+                      }
+                    }}
+                  >
+                    画像を削除
+                  </button>
+                )}
+              </div>
+
+              <small id="watch-image-help">
+                JPEG / PNG / WebP・最大5MB。
+                画像なしでも出品できます。
+              </small>
+            </div>
+
+<div className="form-field">
               <label htmlFor="brand">ブランド</label>
               <input
                 id="brand"
@@ -646,8 +829,8 @@ function App() {
           )}
 
           <p className="sell-notice">
-            ※ 現在はローカル開発用の出品フォームです。
-            認証・本人確認・実際の商品審査は未実装です。
+            ※ 出品にはGoogleログインが必要です。
+            現在のデモ環境では、本人確認および実物の商品審査は行っていません。
           </p>
         </div>
       </section>
@@ -726,21 +909,6 @@ function App() {
                 </strong>
               </div>
 
-              <WatchMarketComparison
-                  watchId={selected.id}
-                  brand={selected.brand}
-                  reference={selected.reference}
-                  askingPriceYen={selected.price_yen}
-                  condition={selected.condition}
-                  isDemo={selected.is_demo}
-                />
-
-              <MarketPriceHistory
-                brand={selected.brand}
-                reference={selected.reference}
-                isDemo={Boolean(selected.is_demo)}
-              />
-
               {selected.is_demo === true && (
                 <PricePredictionPanel
                   key={selected.id}
@@ -756,6 +924,23 @@ function App() {
                 isDemo={Boolean(selected.is_demo)}
                 apiUrl={API_URL ?? ""}
               />
+
+              <WatchMarketComparison
+                  watchId={selected.id}
+                  brand={selected.brand}
+                  reference={selected.reference}
+                  askingPriceYen={selected.price_yen}
+                  condition={selected.condition}
+                  isDemo={selected.is_demo}
+                />
+
+              <MarketPriceHistory
+                brand={selected.brand}
+                reference={selected.reference}
+                isDemo={Boolean(selected.is_demo)}
+              />
+
+
             </div>
           </div>
         </div>

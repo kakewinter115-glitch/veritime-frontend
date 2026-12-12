@@ -12,7 +12,23 @@ type Watch = {
   price_yen: number;
   condition: string;
   verification_status: string;
+  image_url?: string | null;
 };
+
+function getWatchImageUrl(
+  watch: Watch,
+  apiUrl: string
+): string | null {
+  if (!watch.image_url) return null;
+
+  if (/^https?:\/\//i.test(watch.image_url)) {
+    return watch.image_url;
+  }
+
+  if (!apiUrl) return null;
+
+  return `${apiUrl}${watch.image_url.startsWith("/") ? "" : "/"}${watch.image_url}`;
+}
 
 export default function MyListingsPanel({
   apiUrl,
@@ -132,6 +148,15 @@ export default function MyListingsPanel({
         <div className="vt-my-listings-grid">
           {items.map((watch) => (
             <article key={watch.id}>
+              {getWatchImageUrl(watch, apiUrl) && (
+                <div className="vt-my-listing-image">
+                  <img
+                    src={getWatchImageUrl(watch, apiUrl) ?? ""}
+                    alt={`${watch.brand} ${watch.model}`}
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <small>{watch.brand}</small>
               <h3>{watch.model}</h3>
               <p>Ref. {watch.reference}</p>

@@ -70,3 +70,21 @@
   margin: 15px 0;
   font-size: 22px;
 }
+
+
+/* USER UPLOADED WATCH IMAGES */
+
+.vt-my-listing-image {
+  width: 100%;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: #f5f3ee;
+  border: 1px solid #ebe6dc;
+}
+
+.vt-my-listing-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
